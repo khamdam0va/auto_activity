@@ -1,0 +1,22 @@
+name: Auto Daily Commit
+
+on:
+  schedule:
+    - cron: '0 */8 * * *'
+  workflow_dispatch:
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps: 
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Make changes
+        run: |
+          date >> activity.log
+          git config --global user.name "khamdam0va"
+          git config --global user.email "sarafroz@example.com"
+          git add activity.log
+          git commit -m "🤖 AI Automated daily practice & activity update"
+          git push
